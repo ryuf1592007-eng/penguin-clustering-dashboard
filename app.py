@@ -1,3 +1,10 @@
+import pandas as pd
+import plotly.express as px
+from sklearn.preprocessing import StandardScaler
+from sklearn.cluster import KMeans
+from sklearn.metrics import silhouette_score
+from dash import Dash, html, dcc, Input, Output
+
 # Prepare data for Dash app
 dash_df = pd.read_csv("penguins_cleaned.csv")
 dash_encoded = pd.get_dummies(dash_df, columns=["sex"], drop_first=True)
